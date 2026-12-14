@@ -5,72 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0D0F">
-<title>Daily Operation · 14 Dec 2026</title>
+<title>DAILY OPERATION MONDAY 14DEC26</title>
 <style>
-  :root{--bg:#0A0D0F;--ink:#F0F7F6;--teal:#3ED9C0;--dim:#6E8286;--line:#1C2428}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:10px clamp(12px,3vw,40px);border-bottom:1px solid var(--line)}
-  .k{font-size:10px;letter-spacing:.16em;color:var(--teal);text-transform:uppercase;white-space:nowrap}
-  .d{font-size:12px;color:var(--ink);font-weight:600}
-  .wrap{padding:clamp(8px,2vw,24px) clamp(8px,3vw,40px) 0}
-  @media (max-width:760px){
-    .wrap{padding-left:8px;padding-right:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-    img.sheet{width:1040px;max-width:none}
-    .hint{display:block}
-  }
-  .hint{display:none;font-size:11px;color:var(--dim);padding:6px clamp(12px,3vw,40px) 0}
-  img.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#000}
-  .foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
-    padding:12px clamp(12px,3vw,40px) 28px;font-size:11px;color:var(--dim)}
-  .days{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-  .days a{color:var(--dim);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-  .days a[aria-current]{color:var(--teal);border-color:rgba(62,217,192,.45)}
+  html,body{margin:0;background:#0A0D0F}
+  .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img{display:block;width:100%;height:auto;border:0}
+  @media (max-width:760px){ img{width:1700px;max-width:none} }
 </style>
 </head>
 <body>
-<div class="bar">
-  <span class="k">Nile Air · Cairo</span>
-  <span class="d" id="date">Monday 14 Dec 2026</span>
-</div>
 <div class="wrap">
-  <a id="shotlink" href="days/2026-12-14.png">
-    <img class="sheet" id="shot" src="days/2026-12-14.png" alt="Daily operation sheet, Monday 14 Dec 2026" decoding="async">
-  </a>
+  <a href="days/2026-12-14.png"><img src="days/2026-12-14.png" alt="DAILY OPERATION MONDAY 14DEC26"></a>
 </div>
-<div class="hint" id="hint">Swipe sideways for the rest of the sheet, or tap it to zoom.</div>
-<div class="foot">
-  <span id="meta">14 flights · 9 departures · times in Z (UTC)</span>
-  <span id="src">DAILY OPERATION MONDAY 14DEC26.xlsx</span>
-  <nav class="days" id="days"></nav>
-</div>
-<script>
-(async function () {
-  var el = function (id) { return document.getElementById(id); };
-  try {
-    var data = await (await fetch('days.json', { cache: 'no-store' })).json();
-    var days = (data.days || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    if (!days.length) return;
-    var want = new URLSearchParams(location.search).get('d');
-    var day = days.find(function (d) { return d.date === want; }) || days[0];
-    document.title = 'Daily Operation · ' + day.label;
-    el('date').textContent = day.labelFull || day.label;
-    el('meta').textContent = day.flights + ' flights · ' + day.departures + ' departures · times in Z (UTC)';
-    el('shot').src = day.img;
-    el('shotlink').href = day.img;
-    el('src').textContent = day.src;
-    days.forEach(function (d) {
-      var a = document.createElement('a');
-      a.href = d.date === days[0].date ? '?' : '?d=' + d.date;
-      a.textContent = d.label;
-      if (d.date === day.date) a.setAttribute('aria-current', 'page');
-      el('days').appendChild(a);
-    });
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
